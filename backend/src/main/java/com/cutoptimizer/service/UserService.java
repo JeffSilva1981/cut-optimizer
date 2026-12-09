@@ -7,6 +7,8 @@ import com.cutoptimizer.dto.request.RegisterRequest;
 import com.cutoptimizer.dto.response.UserResponse;
 import com.cutoptimizer.repository.UserRepository;
 import com.cutoptimizer.service.exceptions.EmailAlreadyInUseException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -39,24 +41,16 @@ public class UserService {
         var role = Role.USER;
 
         User newUser = new User(name, company, email, passwordHash, role);
-
         User savedUser = userRepository.save(newUser);
 
-        return new UserResponse(
-                savedUser.getId(),
-                savedUser.getName(),
-                savedUser.getCompany(),
-                savedUser.getEmail(),
-                savedUser.getRole());
+        return new UserResponse(savedUser);
     }
 
     public User validateCredentials(LoginRequest request){
-
         String email = request.email().strip().toLowerCase(Locale.ROOT);
 
         User user = userRepository.findByEmail(email).orElseThrow(
-                ()-> new BadCredentialsException("E-mail ou senha inválidos.")
-        );
+                ()-> new BadCredentialsException("E-mail ou senha inválidos."));
 
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())){
             throw new BadCredentialsException("E-mail ou senha inválidos.");
@@ -66,14 +60,12 @@ public class UserService {
     }
 
     public Optional<UserResponse> findById(Long id){
-
         return userRepository.findById(id)
-                .map(user -> new UserResponse(
-                        user.getId(),
-                        user.getName(),
-                        user.getCompany(),
-                        user.getEmail(),
-                        user.getRole()
-                ));
+                .map(UserResponse::new);
+    }
+
+    public Page<UserResponse> findAll(Pageable pageable){
+        return userRepository.findAll(pageable)
+                .map(UserResponse::new);
     }
 }

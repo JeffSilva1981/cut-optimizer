@@ -9,5 +9,16 @@ public record UserResponse(
         String company,
         String email,
         Role role
+
+
 ) {
+    public UserResponse(User user){
+        this(
+                user.getId(),
+                user.getName(),
+                user.getCompany(),
+                user.getEmail(),
+                user.getRole()
+        );
+    }
 }
