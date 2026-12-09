@@ -4,6 +4,7 @@ import com.cutoptimizer.service.exceptions.EmailAlreadyInUseException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -40,5 +41,17 @@ public class GlobalExceptionHandler {
         problem.setProperty("fields", fields);
 
         return ResponseEntity.badRequest().body(problem);
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ProblemDetail> handleBadCredentials(BadCredentialsException exception){
+
+        HttpStatus status = HttpStatus.UNAUTHORIZED;
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                status, "E-mail ou senha inválidos."
+        );
+
+        return ResponseEntity.status(status).body(problem);
     }
 }

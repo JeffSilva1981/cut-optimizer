@@ -23,10 +23,12 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(
                 auth -> auth.requestMatchers(
-                        HttpMethod.POST, "/api/auth/register")
+                        HttpMethod.POST, "/api/auth/register", "/api/auth/login")
                         .permitAll()
                         .anyRequest()
                         .authenticated());
+
+        http.oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> {}));
 
         return http.build();
     }
