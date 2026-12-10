@@ -1,6 +1,7 @@
 package com.cutoptimizer.controller.handler;
 
 import com.cutoptimizer.service.exceptions.EmailAlreadyInUseException;
+import com.cutoptimizer.service.exceptions.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -50,6 +51,18 @@ public class GlobalExceptionHandler {
 
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 status, "E-mail ou senha inválidos."
+        );
+
+        return ResponseEntity.status(status).body(problem);
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ProblemDetail> handleUserNotFound(UserNotFoundException exception){
+
+        HttpStatus status = HttpStatus.NOT_FOUND;
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                status, exception.getMessage()
         );
 
         return ResponseEntity.status(status).body(problem);

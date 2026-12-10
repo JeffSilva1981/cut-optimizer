@@ -7,11 +7,13 @@ import com.cutoptimizer.dto.request.RegisterRequest;
 import com.cutoptimizer.dto.response.UserResponse;
 import com.cutoptimizer.repository.UserRepository;
 import com.cutoptimizer.service.exceptions.EmailAlreadyInUseException;
+import com.cutoptimizer.service.exceptions.UserNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Locale;
 import java.util.Optional;
@@ -67,5 +69,15 @@ public class UserService {
     public Page<UserResponse> findAll(Pageable pageable){
         return userRepository.findAll(pageable)
                 .map(UserResponse::new);
+    }
+
+    @Transactional
+    public void deleteAccountById(Long id){
+
+        int deleteAccount = userRepository.deleteAccountById(id);
+
+        if (deleteAccount == 0){
+            throw new UserNotFoundException(id);
+        }
     }
 }
