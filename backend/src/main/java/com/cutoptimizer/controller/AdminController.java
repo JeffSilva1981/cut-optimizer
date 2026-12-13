@@ -18,11 +18,6 @@ public class AdminController {
         this.service = service;
     }
 
-    @GetMapping("/ping")
-    public String ping(){
-        return "Acesso administrativo liberado.";
-    }
-
     @GetMapping("/users")
     public ResponseEntity<Page<UserResponse>> listUsers(
             @PageableDefault(size = 20, sort = "id") Pageable pageable){
