@@ -1,0 +1,37 @@
+* { box-sizing: border-box }
+:root { color: #20272d; background: #eef0f2; font: 15px/1.5 system-ui, sans-serif; color-scheme: light }
+body { margin: 0 }
+header { padding: 12px clamp(18px, 5vw, 48px); background: #e4e8eb; border-bottom: 1px solid #c1c9d0; display: flex; align-items: center; justify-content: space-between; min-height: 55px }
+main { max-width: 960px; padding: 27px clamp(16px, 4vw, 40px) 42px; margin: auto }
+h1 { font-size: 27px; margin: 0 0 6px }
+h2 { font-size: 17px; margin: 0 0 6px }
+p { margin: 0 0 10px }
+.muted { color: #4a5660 }
+section { border-top: 1px solid #bbc6ce; margin-top: 21px; padding-top: 14px }
+fieldset { padding: 0; margin: 0; border: 0; min-width: 0 }
+input, button { font: inherit; border: 1px solid #8d9ba7; border-radius: 4px; background: #fff; color: inherit; padding: 7px 10px; min-height: 37px }
+input { width: 100%; min-width: 0 }
+button { cursor: pointer }
+button:disabled { opacity: .55; cursor: default }
+.primary { background: #224b69; border-color: #224b69; color: white }
+label { display: grid; gap: 5px }
+.row { display: grid; grid-template-columns: minmax(126px,185px) minmax(92px,125px) auto; justify-content: start; gap: 10px; align-items: end; margin: 12px 0 }
+.row.piece { grid-template-columns: minmax(0,1fr) minmax(126px,160px) minmax(92px,125px) auto; justify-content: stretch }
+.footer, .actions { display: flex; flex-wrap: wrap; gap: 10px }
+.footer { justify-content: space-between; align-items: end }
+.login { max-width: 430px; margin-top: clamp(15px, 7vw, 72px) }
+.login form { padding: 18px; border: 1px solid #aab6bf; border-radius: 4px; margin-top: 17px; background: #f6f7f8 }
+.login label { margin-bottom: 13px }
+.error { background: #fff1ef; border: 1px solid #c9837c; padding: 9px 12px; color: #7d241b }
+a { color: #224b69 }
+.diagram { display: flex; height: 36px; margin: 7px 0 }
+.diagram span { min-width: 0; flex-basis: 0; overflow: hidden; display: grid; place-items: center; background: #c8ddea; box-shadow: inset -1px 0 #eef0f2 }
+.diagram .remnant { background: #d7dce0 }
+.legend { margin: 0; padding-left: 1.6rem; display: flex; flex-wrap: wrap; gap: 4px 30px; overflow-wrap: anywhere }
+@media (max-width: 560px) {
+  .row, .row.piece { grid-template-columns: minmax(0,1fr) minmax(0,1fr); justify-content: stretch }
+  .row.piece label:first-child { grid-column: 1 / -1 }
+  .row button { justify-self: start }
+}
+
+.account-action { margin-top: 12px }

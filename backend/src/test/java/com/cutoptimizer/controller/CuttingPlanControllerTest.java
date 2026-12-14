@@ -132,9 +132,9 @@ class CuttingPlanControllerTest {
             String text = new PdfTextExtractor(reader).getTextFromPage(1);
 
             assertThat(text)
-                    .contains("Barras usadas: 1")
-                    .contains("Travessa: 2500 mm")
-                    .contains("Sobra física total: 996 mm")
+                    .contains("Barras usadas", "Barra 1  |  6.000 mm", "2 / 2")
+                    .contains("1. Travessa  |  2.500 mm")
+                    .contains("Sobra física", "Sobra: 996 mm")
                     .contains("Nenhuma peça pendente.");
         } finally {
             reader.close();

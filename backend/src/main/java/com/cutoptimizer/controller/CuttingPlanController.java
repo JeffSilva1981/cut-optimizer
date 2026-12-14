@@ -41,4 +41,16 @@ public class CuttingPlanController {
                 .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
                 .body(pdf);
     }
+
+    @PostMapping(
+            path = "/preview",
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public ResponseEntity<CuttingPlan> previewPlan(
+            @Valid @RequestBody CuttingPlanRequest request
+    ) {
+        CuttingPlan plan = service.generate(request);
+        return ResponseEntity.ok(plan);
+    }
 }
