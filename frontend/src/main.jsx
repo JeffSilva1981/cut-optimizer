@@ -80,11 +80,34 @@ function Result({ plan, download, edit, busy }) {
   </>;
 }
 
+function PasswordRecovery({ reset, back }) {
+  return <>
+    <h1>{reset ? 'Redefinir senha' : 'Esqueci minha senha'}</h1>
+    <p id="recovery-status" className="muted">
+      A recuperação de senha ainda não está disponível.
+    </p>
+    <div className="account-panel" aria-describedby="recovery-status">
+      <fieldset disabled>
+        {reset ? <>
+          <label>Nova senha<input type="password" autoComplete="new-password" /></label>
+          <label>Confirmar nova senha<input type="password" autoComplete="new-password" /></label>
+        </> : <label>E-mail<input type="email" autoComplete="email" /></label>}
+        <button className="primary" type="button">{reset ? 'Salvar nova senha' : 'Enviar link'}</button>
+      </fieldset>
+      <div className="account-action">
+        <button type="button" onClick={back}>Voltar ao login</button>
+      </div>
+    </div>
+  </>;
+}
+
 function App() {
   const [bars, setBars] = useState(() => [newRow()]);
   const [pieces, setPieces] = useState(() => [newRow()]);
   const [kerf, setKerf] = useState('2');
-  const [view, setView] = useState('form');
+  const [view, setView] = useState(() =>
+    window.location.pathname === '/redefinir-senha' ? 'reset' : 'form'
+  );
   const [token, setToken] = useState('');
   const [plan, setPlan] = useState(null);
   const [submitted, setSubmitted] = useState(null);
@@ -241,7 +264,7 @@ function App() {
         show('form');
       }}>Sair</button>}
     </header>
-    <main className={view === 'login' || view === 'register' ? 'login' : undefined} aria-busy={busy}>
+    <main className={view !== 'form' && view !== 'result' ? 'login' : undefined} aria-busy={busy}>
       {error && <p className="error" role="alert">{error}</p>}
       {view === 'form' && <>
         <h1>Dados do plano de corte</h1>
@@ -274,12 +297,17 @@ function App() {
           </fieldset>
         </form>
       </>}
-      {view === 'login' && <p className="account-action">
+      {view === 'login' && <div className="actions account-action">
+        <button type="button" disabled={busy} onClick={() => show('forgot')}>Esqueci minha senha</button>
         <button type="button" disabled={busy} onClick={() => {
           setRegisteredEmail('');
           show('register');
         }}>Criar conta</button>
-      </p>}
+      </div>}
+      {(view === 'forgot' || view === 'reset') && <PasswordRecovery reset={view === 'reset'} back={() => {
+        if (view === 'reset') window.history.replaceState(null, '', '/');
+        show('login');
+      }} />}
       {view === 'register' && <>
         <h1>Criar conta</h1>
         <form onSubmit={register}>

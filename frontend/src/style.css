@@ -20,7 +20,7 @@ label { display: grid; gap: 5px }
 .footer, .actions { display: flex; flex-wrap: wrap; gap: 10px }
 .footer { justify-content: space-between; align-items: end }
 .login { max-width: 430px; margin-top: clamp(15px, 7vw, 72px) }
-.login form { padding: 18px; border: 1px solid #aab6bf; border-radius: 4px; margin-top: 17px; background: #f6f7f8 }
+.login form, .login .account-panel { padding: 18px; border: 1px solid #aab6bf; border-radius: 4px; margin-top: 17px; background: #f6f7f8 }
 .login label { margin-bottom: 13px }
 .error { background: #fff1ef; border: 1px solid #c9837c; padding: 9px 12px; color: #7d241b }
 a { color: #224b69 }
